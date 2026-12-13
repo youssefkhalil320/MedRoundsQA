@@ -80,6 +80,19 @@ python run_single_turn.py \
 
 Use `--count 5` for a quick test. Runs resume from the output file by default; pass `--overwrite` to start again. A local model uses `vllm:<Hugging-Face-model-id>`. Persona names are listed in `personas.json` and selected with `--persona`.
 
+### Run with Inspect
+
+The same protocol is available as [Inspect](https://inspect.aisi.org.uk/) tasks. The model under test is the doctor, the `patient` role simulates the patient (default `deepseek/deepseek-chat`), and the `grader` role judges diagnoses (default `openai/gpt-4o-2024-08-06`), as in the paper.
+
+```bash
+uv sync
+uv run inspect eval medroundsqa_inspect/tasks.py@medroundsqa_single_turn --model openai/gpt-4o-2024-08-06
+uv run inspect eval medroundsqa_inspect/tasks.py@medroundsqa_multi_turn --model openai/gpt-4o-2024-08-06 \
+  --model-role patient=deepseek/deepseek-chat --model-role grader=openai/gpt-4o-2024-08-06
+```
+
+`medroundsqa_multi_turn` defaults to adaptive stopping with a 20-utterance budget. Pass `-T mode=fixed -T turns=12` for a fixed budget and `-T persona=<name from personas.json>` for a patient persona. A judge reply without a verdict is retried up to three times and then left unscored, rather than counted as incorrect.
+
 ## 📤 Output
 
 Generation files retain the row index, source ID, model settings, transcript, final diagnosis, and termination reason. Evaluation files contain per-case verdicts, overall accuracy, breakdowns when metadata is available, and a 95% Wilson interval. Judge failures count as incorrect and are reported explicitly.
@@ -90,6 +103,7 @@ Generation files retain the row index, source ID, model settings, transcript, fi
 - `run_single_turn.py` is the cleaned single-turn baseline.
 - `evaluate_diagnoses.py` scores either output format with one judge protocol.
 - `medroundsqa/` contains shared data, prompt, and model-backend code.
+- `medroundsqa_inspect/` contains the Inspect tasks, which reuse the same prompts.
 
 ## 📌 Reproducibility notes
 

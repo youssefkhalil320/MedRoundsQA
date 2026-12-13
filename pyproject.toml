@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medroundsqa"
+version = "0.1.0"
+description = "MedRoundsQA: a persona- and difficulty-aware evaluation for multi-turn medical consultations"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "huggingface-hub>=0.25",
+    "inspect-ai>=0.3.261",
+    "inspect-evals-utils>=0.3",
+    "openai>=1.50",
+]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2609.12851"
+Dataset = "https://huggingface.co/datasets/youssefkhalil320/MedRoundsQA"
+
+[project.entry-points.inspect_ai]
+medroundsqa = "medroundsqa_inspect"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools]
+packages = ["medroundsqa", "medroundsqa_inspect"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["dataset_download: downloads the dataset from the Hugging Face Hub"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+preview = true
+extend-select = ["I", "PLW1514"]

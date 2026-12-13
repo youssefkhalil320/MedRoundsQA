@@ -1,0 +1,21 @@
+title: "MedRoundsQA: A Persona and Difficulty Aware Evaluation for Multi-Turn Medical Consultations"
+description: |
+  Diagnostic accuracy on 1,387 board-exam cases (MedQA, MedMCQA, NEJM) across 17 specialties, each stored as a structured 24-slot clinical record. The single-turn task gives the model the full record. The multi-turn task makes the model a doctor who interviews a simulated patient answering from the record under a chosen persona, then commits to a provisional diagnosis. An LLM judge with the paper's prompt scores clinical equivalence to the reference diagnosis.
+arxiv: https://arxiv.org/abs/2609.12851
+group: Knowledge
+contributors:
+  - ahmedheakl
+version: "1-A"
+tasks:
+  - name: medroundsqa_single_turn
+    dataset_samples: 1387
+  - name: medroundsqa_multi_turn
+    dataset_samples: 1387
+tags:
+  - Medical
+  - Multi-turn
+external_assets:
+  - type: huggingface
+    source: youssefkhalil320/MedRoundsQA
+    fetch_method: hf_hub_download
+    state: pinned
